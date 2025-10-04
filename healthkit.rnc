@@ -1,0 +1,239 @@
+# HealthKit Export Version: 14
+
+HealthData =
+  element HealthData {
+    attlist.HealthData,
+    ExportDate,
+    Me,
+    (Record
+     | Correlation
+     | Workout
+     | ActivitySummary
+     | ClinicalRecord
+     | Audiogram
+     | VisionPrescription)*
+  }
+attlist.HealthData &= attribute locale { text }
+ExportDate = element ExportDate { attlist.ExportDate, empty }
+attlist.ExportDate &= attribute value { text }
+Me = element Me { attlist.Me, empty }
+attlist.Me &=
+  attribute HKCharacteristicTypeIdentifierDateOfBirth { text },
+  attribute HKCharacteristicTypeIdentifierBiologicalSex { text },
+  attribute HKCharacteristicTypeIdentifierBloodType { text },
+  attribute HKCharacteristicTypeIdentifierFitzpatrickSkinType { text },
+  attribute HKCharacteristicTypeIdentifierCardioFitnessMedicationsUse {
+    text
+  }
+Record =
+  element Record {
+    attlist.Record, (MetadataEntry | HeartRateVariabilityMetadataList)*
+  }
+attlist.Record &=
+  attribute type { text },
+  attribute unit { text }?,
+  attribute value { text }?,
+  attribute sourceName { text },
+  attribute sourceVersion { text }?,
+  attribute device { text }?,
+  attribute creationDate { text }?,
+  attribute startDate { text },
+  attribute endDate { text }
+# Note: Any Records that appear as children of a correlation also appear as top-level records in this document.
+Correlation =
+  element Correlation { attlist.Correlation, (MetadataEntry | Record)* }
+attlist.Correlation &=
+  attribute type { text },
+  attribute sourceName { text },
+  attribute sourceVersion { text }?,
+  attribute device { text }?,
+  attribute creationDate { text }?,
+  attribute startDate { text },
+  attribute endDate { text }
+Workout =
+  element Workout {
+    attlist.Workout,
+    (MetadataEntry | WorkoutEvent | WorkoutRoute | WorkoutStatistics)*
+  }
+attlist.Workout &=
+  attribute workoutActivityType { text },
+  attribute duration { text }?,
+  attribute durationUnit { text }?,
+  attribute totalDistance { text }?,
+  attribute totalDistanceUnit { text }?,
+  attribute totalEnergyBurned { text }?,
+  attribute totalEnergyBurnedUnit { text }?,
+  attribute sourceName { text },
+  attribute sourceVersion { text }?,
+  attribute device { text }?,
+  attribute creationDate { text }?,
+  attribute startDate { text },
+  attribute endDate { text }
+WorkoutActivity =
+  element WorkoutActivity { attlist.WorkoutActivity, MetadataEntry* }
+attlist.WorkoutActivity &=
+  attribute uuid { text },
+  attribute startDate { text },
+  attribute endDate { text }?,
+  attribute duration { text }?,
+  attribute durationUnit { text }?
+WorkoutEvent =
+  element WorkoutEvent { attlist.WorkoutEvent, MetadataEntry* }
+attlist.WorkoutEvent &=
+  attribute type { text },
+  attribute date { text },
+  attribute duration { text }?,
+  attribute durationUnit { text }?
+WorkoutStatistics =
+  element WorkoutStatistics { attlist.WorkoutStatistics, empty }
+attlist.WorkoutStatistics &=
+  attribute type { text },
+  attribute startDate { text },
+  attribute endDate { text },
+  attribute average { text }?,
+  attribute minimum { text }?,
+  attribute maximum { text }?,
+  attribute sum { text }?,
+  attribute unit { text }?
+WorkoutRoute =
+  element WorkoutRoute {
+    attlist.WorkoutRoute, (MetadataEntry | FileReference)*
+  }
+attlist.WorkoutRoute &=
+  attribute sourceName { text },
+  attribute sourceVersion { text }?,
+  attribute device { text }?,
+  attribute creationDate { text }?,
+  attribute startDate { text },
+  attribute endDate { text }
+FileReference = element FileReference { attlist.FileReference, empty }
+attlist.FileReference &= attribute path { text }
+ActivitySummary =
+  element ActivitySummary { attlist.ActivitySummary, empty }
+attlist.ActivitySummary &=
+  attribute dateComponents { text }?,
+  attribute activeEnergyBurned { text }?,
+  attribute activeEnergyBurnedGoal { text }?,
+  attribute activeEnergyBurnedUnit { text }?,
+  attribute appleMoveTime { text }?,
+  attribute appleMoveTimeGoal { text }?,
+  attribute appleExerciseTime { text }?,
+  attribute appleExerciseTimeGoal { text }?,
+  attribute appleStandHours { text }?,
+  attribute appleStandHoursGoal { text }?
+MetadataEntry = element MetadataEntry { attlist.MetadataEntry, empty }
+attlist.MetadataEntry &=
+  attribute key { text },
+  attribute value { text }
+# Note: Heart Rate Variability records captured by Apple Watch may include an associated list of instantaneous beats-per-minute readings.
+HeartRateVariabilityMetadataList =
+  element HeartRateVariabilityMetadataList {
+    attlist.HeartRateVariabilityMetadataList,
+    InstantaneousBeatsPerMinute*
+  }
+attlist.HeartRateVariabilityMetadataList &= empty
+InstantaneousBeatsPerMinute =
+  element InstantaneousBeatsPerMinute {
+    attlist.InstantaneousBeatsPerMinute, empty
+  }
+attlist.InstantaneousBeatsPerMinute &=
+  attribute bpm { text },
+  attribute time { text }
+ClinicalRecord =
+  element ClinicalRecord { attlist.ClinicalRecord, empty }
+attlist.ClinicalRecord &=
+  attribute type { text },
+  attribute identifier { text },
+  attribute sourceName { text },
+  attribute sourceURL { text },
+  attribute fhirVersion { text },
+  attribute receivedDate { text },
+  attribute resourceFilePath { text }
+Audiogram =
+  element Audiogram {
+    attlist.Audiogram, (MetadataEntry | SensitivityPoint)*
+  }
+attlist.Audiogram &=
+  attribute type { text },
+  attribute sourceName { text },
+  attribute sourceVersion { text }?,
+  attribute device { text }?,
+  attribute creationDate { text }?,
+  attribute startDate { text },
+  attribute endDate { text }
+SensitivityPoint =
+  element SensitivityPoint { attlist.SensitivityPoint, empty }
+attlist.SensitivityPoint &=
+  attribute frequencyValue { text },
+  attribute frequencyUnit { text },
+  attribute leftEarValue { text }?,
+  attribute leftEarUnit { text }?,
+  attribute leftEarMasked { text }?,
+  attribute leftEarClampingRangeLowerBound { text }?,
+  attribute leftEarClampingRangeUpperBound { text }?,
+  attribute rightEarValue { text }?,
+  attribute rightEarUnit { text }?,
+  attribute rightEarMasked { text }?,
+  attribute rightEarClampingRangeLowerBound { text }?,
+  attribute rightEarClampingRangeUpperBound { text }?
+VisionPrescription =
+  element VisionPrescription {
+    attlist.VisionPrescription,
+    (RightEye | LeftEye | Attachment | MetadataEntry)*
+  }
+attlist.VisionPrescription &=
+  attribute type { text },
+  attribute dateIssued { text },
+  attribute expirationDate { text }?,
+  attribute brand { text }?
+RightEye = element RightEye { attlist.RightEye, empty }
+attlist.RightEye &=
+  attribute sphere { text }?,
+  attribute sphereUnit { text }?,
+  attribute cylinder { text }?,
+  attribute cylinderUnit { text }?,
+  attribute axis { text }?,
+  attribute axisUnit { text }?,
+  attribute add { text }?,
+  attribute addUnit { text }?,
+  attribute vertex { text }?,
+  attribute vertexUnit { text }?,
+  attribute prismAmount { text }?,
+  attribute prismAmountUnit { text }?,
+  attribute prismAngle { text }?,
+  attribute prismAngleUnit { text }?,
+  attribute farPD { text }?,
+  attribute farPDUnit { text }?,
+  attribute nearPD { text }?,
+  attribute nearPDUnit { text }?,
+  attribute baseCurve { text }?,
+  attribute baseCurveUnit { text }?,
+  attribute diameter { text }?,
+  attribute diameterUnit { text }?
+LeftEye = element LeftEye { attlist.LeftEye, empty }
+attlist.LeftEye &=
+  attribute sphere { text }?,
+  attribute sphereUnit { text }?,
+  attribute cylinder { text }?,
+  attribute cylinderUnit { text }?,
+  attribute axis { text }?,
+  attribute axisUnit { text }?,
+  attribute add { text }?,
+  attribute addUnit { text }?,
+  attribute vertex { text }?,
+  attribute vertexUnit { text }?,
+  attribute prismAmount { text }?,
+  attribute prismAmountUnit { text }?,
+  attribute prismAngle { text }?,
+  attribute prismAngleUnit { text }?,
+  attribute farPD { text }?,
+  attribute farPDUnit { text }?,
+  attribute nearPD { text }?,
+  attribute nearPDUnit { text }?,
+  attribute baseCurve { text }?,
+  attribute baseCurveUnit { text }?,
+  attribute diameter { text }?,
+  attribute diameterUnit { text }?
+Attachment = element Attachment { attlist.Attachment, empty }
+attlist.Attachment &= attribute identifier { text }?
+start = HealthData | WorkoutActivity
